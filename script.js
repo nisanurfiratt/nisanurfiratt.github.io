@@ -1,111 +1,192 @@
 
-let round = 1;
-let score = 0;
-let history = [];
+// ========================================
+// INSIDE MY MIND
+// Interactive Personal Portfolio
+// ========================================
 
-const scenarios = [
-    {
-        question: "Your friend helped you yesterday. Today, they need your help. What do you do?",
-        options: [
-            ["Help them", "help"],
-            ["Help them later", "later"],
-            ["Refuse", "refuse"]
-        ]
-    },
-    {
-        question: "A different friend shares their notes with you. Later, you need their help. What do you do?",
-        options: [
-            ["Help them too", "help"],
-            ["Offer help later", "later"],
-            ["Keep what they gave you, but refuse", "refuse"]
-        ]
-    },
-    {
-        question: "Someone has helped you several times. They ask for a favour, but you are busy. What do you do?",
-        options: [
-            ["Make time to help", "help"],
-            ["Explain and offer another time", "later"],
-            ["Say no", "refuse"]
-        ]
-    }
-];
 
-function choose(choice) {
-    history.push(choice);
+// LIVE CHANGE
+// Change this number to adjust animation speed.
 
-    if (choice === "help") score += 1;
-    if (choice === "refuse") score -= 1;
+const RESPONSE_DURATION = 1.5;
 
-    const response = document.getElementById("response");
 
-    if (history.length === 1) {
-        response.textContent = choice === "help"
-            ? "You chose to return the favour. Let's see how your next choice builds on this."
-            : choice === "later"
-            ? "You chose to delay your response. Your next decision may add a new layer."
-            : "You chose not to return the favour. This decision will remain part of your story.";
-    } else {
-        response.textContent = score > 0
-            ? "Your earlier choices show a pattern of giving. The system remembers your willingness to help."
-            : score < 0
-            ? "Your choices show that you do not always return favours. The system remembers this pattern."
-            : "Your choices show a balance between giving and refusing. The system remembers both.";
-    }
+// CONTENT FOR EACH PERSPECTIVE
 
-    if (round < scenarios.length) {
-        round++;
-        showScenario();
-    } else {
-        document.getElementById("round").textContent = "YOUR STORY";
-        document.getElementById("scenario").textContent =
-            "Your choices have shaped this interaction.";
-        document.getElementById("choices").innerHTML = "";
-        document.getElementById("restart").hidden = false;
+const WORLDS = {
 
-        document.getElementById("history").textContent =
-            "Choices made: " + history.length +
-            " · Giving score: " + score;
-    }
+art: {
+title: "Look a little closer.",
+
+text: "Art and visual design make me curious about the way everyday things look and feel.",
+
+about: "I notice colors, composition and small visual details.",
+
+projects: "Look at the visual choices in my course projects.",
+
+contact: "What kind of visual art inspires you?"
+},
+
+cinema: {
+title: "Life through a different lens.",
+
+text: "Films and series let me experience different perspectives and discover new ways to tell stories.",
+
+about: "I enjoy the atmosphere and storytelling of films and series.",
+
+projects: "Explore my projects through a storytelling lens.",
+
+contact: "What film or series would you recommend?"
+},
+
+music: {
+title: "Every feeling has a soundtrack.",
+
+text: "Music, guitar and singing are ways for me to express myself.",
+
+about: "Music is another way I connect with emotions and ideas.",
+
+projects: "Notice the moods and experiences behind my creative work.",
+
+contact: "What song has been on repeat for you?"
+},
+
+story: {
+title: "Every idea has a story.",
+
+text: "I explore how digital media can turn ideas into experiences.",
+
+about: "I am learning to create experiences that invite participation.",
+
+projects: "Start with my course archive and explore each project.",
+
+contact: "Have a creative idea you would like to share?"
+}
+};
+
+
+// DEFAULT WEBSITE CONTENT
+
+const DEFAULT = {
+
+title: "Where shall we begin?",
+
+text: "Pick a card to change the colors and discover a new side of my world.",
+
+about: "There is more than one way to get to know me.",
+
+projects: "Explore my course projects in any order.",
+
+contact: "I'd love to hear what inspires you."
+};
+
+
+// SELECT HTML ELEMENTS
+
+const buttons = document.querySelectorAll("[data-world]");
+
+const resetButton = document.querySelector("#reset");
+
+const motion = window.matchMedia(
+"(prefers-reduced-motion: reduce)"
+);
+
+
+// MAIN INTERACTION FUNCTION
+
+function chooseWorld(world) {
+
+const content = WORLDS[world] || DEFAULT;
+
+
+// PREMISE 01: AGENCY
+// Visitors choose their own perspective.
+
+document.documentElement.dataset.theme = world;
+
+buttons.forEach(function(button) {
+
+const isSelected = button.dataset.world === world;
+
+button.setAttribute(
+"aria-pressed",
+String(isSelected)
+);
+
+});
+
+
+// PREMISE 02: RECIPROCITY
+// The website responds to the visitor's choice.
+
+document.querySelector("#response-label").textContent =
+world === "default"
+? "YOUR CHOICE, YOUR JOURNEY"
+: "YOUR PERSPECTIVE / " + world.toUpperCase();
+
+document.querySelector("#response-title").textContent =
+content.title;
+
+document.querySelector("#response-text").textContent =
+content.text;
+
+document.querySelector("#about-note").textContent =
+content.about;
+
+document.querySelector("#project-note").textContent =
+content.projects;
+
+document.querySelector("#contact-note").textContent =
+content.contact;
+
+
+// GSAP ANIMATION
+// Skip animation if reduced motion is enabled.
+
+if (window.gsap && !motion.matches) {
+
+window.gsap.fromTo(
+
+"#response",
+
+{
+opacity: 0.65,
+y: 8
+},
+
+{
+opacity: 1,
+y: 0,
+duration: RESPONSE_DURATION,
+ease: "power2.out",
+overwrite: true,
+clearProps: "opacity,transform"
 }
 
-function showScenario() {
-    const current = scenarios[round - 1];
+);
 
-    document.getElementById("round").textContent = "ROUND " + round;
-    document.getElementById("scenario").textContent = current.question;
-
-    document.getElementById("choices").innerHTML = "";
-
-    current.options.forEach(function(option) {
-        const button = document.createElement("button");
-        button.textContent = option[0];
-        button.onclick = function() {
-            choose(option[1]);
-        };
-        document.getElementById("choices").appendChild(button);
-    });
-
-    document.getElementById("history").textContent =
-        "Previous choices: " + history.length;
 }
 
-function restart() {
-    round = 1;
-    score = 0;
-    history = [];
-
-    document.getElementById("response").textContent =
-        "Your choices will shape what happens next.";
-    document.getElementById("restart").hidden = true;
-
-    document.getElementById("choices").innerHTML = `
-        <button onclick="choose('help')">Help them</button>
-        <button onclick="choose('later')">Help them later</button>
-        <button onclick="choose('refuse')">Refuse</button>
-    `;
-
-    document.getElementById("history").textContent =
-        "Your story is just beginning.";
-
-    showScenario();
 }
+
+
+// CARD CLICK EVENTS
+
+buttons.forEach(function(button) {
+
+button.addEventListener("click", function() {
+
+chooseWorld(button.dataset.world);
+
+});
+
+});
+
+
+// RESET BUTTON
+
+resetButton.addEventListener("click", function() {
+
+chooseWorld("default");
+
+});

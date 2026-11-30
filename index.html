@@ -1,36 +1,335 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="default">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Give & Take</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Inside My Mind - My personal creative archive.">
+
+<title>Inside My Mind</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="script.js"></script>
 </head>
+
 <body>
 
-    <main class="container">
-        <p class="label">AN INTERACTIVE EXPERIENCE</p>
-        <h1>Give & Take</h1>
-        <p class="intro">Every choice leaves something behind.</p>
+<a class="skip" href="#main">Skip to content</a>
 
-        <div class="card">
-            <p id="round">ROUND 1</p>
-            <h2 id="scenario">Your friend helped you yesterday. Today, they need your help. What do you do?</h2>
+<!-- HEADER AND NAVIGATION -->
 
-            <div id="choices">
-                <button onclick="choose('help')">Help them</button>
-                <button onclick="choose('later')">Help them later</button>
-                <button onclick="choose('refuse')">Refuse</button>
-            </div>
+<header id="top">
+<nav aria-label="Main navigation">
 
-            <p id="response">Your choices will shape what happens next.</p>
-        </div>
+<a class="brand" href="#home">
+✳ INSIDE MY MIND
+</a>
 
-        <p id="history">Your story is just beginning.</p>
-        <button id="restart" onclick="restart()" hidden>Start again</button>
-    </main>
+<div class="navlinks">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#portfolio">Projects</a>
+<a href="#contact">Contact</a>
+</div>
 
-    <script src="script.js"></script>
+</nav>
+</header>
+
+<main id="main">
+
+<!-- HERO SECTION -->
+
+<section id="home" class="hero wrap">
+
+<div class="edition">
+<span>THE PERSONAL ARCHIVE</span>
+<span>VOL. 01 / 2026</span>
+</div>
+
+<div class="masthead">
+
+<div>
+<p class="eyebrow">
+A LITTLE BIT OF EVERYTHING
+</p>
+
+<h1>
+INSIDE<br>
+MY <em>MIND.</em>
+</h1>
+
+<p class="intro">
+One person. Many different worlds.
+</p>
+
+<p>
+Choose a world to get to know me
+from a different perspective.
+</p>
+</div>
+
+<div class="cover-art" aria-hidden="true">
+<span class="orbit"></span>
+<span class="star">✳</span>
+
+<span class="ticket">
+ADMIT ONE<br>
+<b>TO MY WORLD</b><br>
+✦ 2026 ✦
+</span>
+
+<span class="scribble">
+stay curious!
+</span>
+</div>
+
+</div>
+
+<h2 class="section-label">
+01 / Choose your perspective
+</h2>
+
+<!-- INTERACTIVE CARDS -->
+
+<div class="choices"
+role="group"
+aria-label="Choose a perspective">
+
+<button type="button"
+data-world="art"
+aria-pressed="false">
+
+<span>01 / LOOK</span>
+<strong>THE ARTIST</strong>
+<i aria-hidden="true">✳</i>
+<span>Art &amp; design ↗</span>
+
+</button>
+
+<button type="button"
+data-world="cinema"
+aria-pressed="false">
+
+<span>02 / WATCH</span>
+<strong>THE CINEPHILE</strong>
+<i aria-hidden="true">▧</i>
+<span>Films &amp; series ↗</span>
+
+</button>
+
+<button type="button"
+data-world="music"
+aria-pressed="false">
+
+<span>03 / LISTEN</span>
+<strong>THE MUSIC LOVER</strong>
+<i aria-hidden="true">♫</i>
+<span>Music &amp; expression ↗</span>
+
+</button>
+
+<button type="button"
+data-world="story"
+aria-pressed="false">
+
+<span>04 / CREATE</span>
+<strong>THE STORYTELLER</strong>
+<i aria-hidden="true">✉</i>
+<span>Ideas &amp; projects ↗</span>
+
+</button>
+
+</div>
+
+<!-- WEBSITE RESPONSE -->
+
+<div class="response" id="response">
+
+<div aria-live="polite" aria-atomic="true">
+
+<p class="eyebrow" id="response-label">
+YOUR CHOICE, YOUR JOURNEY
+</p>
+
+<h2 id="response-title">
+Where shall we begin?
+</h2>
+
+<p id="response-text">
+Pick a card to change the colors
+and discover a new side of my world.
+</p>
+
+</div>
+
+<button class="reset"
+id="reset"
+type="button">
+Reset perspective ↺
+</button>
+
+</div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section id="about" class="wrap about">
+
+<p class="section-label">
+02 / Behind the pages
+</p>
+
+<div class="about-grid">
+
+<h2>
+CURIOUS.<br>
+<em>CREATIVE.</em><br>
+ALWAYS LEARNING.
+</h2>
+
+<div>
+
+<p class="lead">
+Hi! I'm Nisa, a New Media and
+Communication student.
+</p>
+
+<p>
+I enjoy art, films, series and music.
+I like exploring how ideas and stories
+can become visual or interactive
+experiences.
+</p>
+
+<p class="note" id="about-note">
+There is more than one way
+to get to know me.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PORTFOLIO SECTION -->
+
+<section id="portfolio" class="wrap projects">
+
+<p class="section-label">
+03 / Course archive
+</p>
+
+<h2>
+THINGS I'VE <em>MADE.</em>
+</h2>
+
+<p id="project-note" aria-live="polite">
+Explore my course projects in any order.
+</p>
+
+<div class="project-grid" id="project-grid">
+
+<!-- PROJECT ONE -->
+
+<article data-project="last-seed">
+
+<img src="seed.png" alt="The Last Seed">
+<p class="eyebrow">PROJECT 01</p>
+
+<h3>The Last Seed</h3>
+
+<p>Course project.</p>
+
+<a href="./the-last-seed/">View Project ↗</a>
+</article>
+
+<!-- PROJECT TWO -->
+
+<article data-project="give-take">
+
+<img src="give.png" alt="Give and Take">
+
+<p class="eyebrow">PROJECT 02</p>
+
+<h3>Give &amp; Take</h3>
+
+<p>Course project.</p>
+
+<p class="status">
+Original project files not yet added.
+</p>
+
+</article>
+
+<!-- PROJECT THREE -->
+
+<article data-project="unsent">
+<img src="unsent.png" alt="Unsent">
+<p class="eyebrow">PROJECT 03</p>
+
+<h3>Unsent</h3>
+
+<p>Course project.</p>
+
+<p class="status">
+Original project files not yet added.
+</p>
+
+</article>
+
+</div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section id="contact" class="wrap contact">
+
+<p class="section-label">
+04 / A note to me
+</p>
+
+<h2>LET'S <em>TALK.</em></h2>
+
+<p id="contact-note" aria-live="polite">
+I'd love to hear what inspires you.
+</p>
+
+<div class="contact-links">
+
+<a href="mailto:nisafirat28@gmail.com">Email ↗</a>
+
+<a href="https://www.instagram.com/nisafiratt_/">Instagram ↗</a>
+
+<a href="https://github.com/nisanurfiratt">GitHub ↗</a>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="wrap">
+
+<span>© 2026 Nisa · Inside My Mind</span>
+
+<span>
+Animation:
+<a href="https://gsap.com/">GSAP</a>
+· CSS artwork
+</span>
+
+<a href="#top">Back to top ↑</a>
+
+</footer>
+
 </body>
+
 </html>

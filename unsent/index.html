@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unsent — A Conversation Experiment</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="page-header">
+      <p class="eyebrow">A SMALL EXPERIMENT IN RECIPROCITY</p>
+      <h1>Unsent<span>.</span></h1>
+      <p class="intro">
+        Every message changes what happens next.
+        What happens when a conversation stops responding?
+      </p>
+    </header>
+
+    <section class="conversation-card" aria-label="Conversation experiment">
+      <div class="mode-area">
+        <label for="mode">Choose a conversation mode</label>
+        <select id="mode">
+          <option value="immediate">Immediate Reply</option>
+          <option value="memory">Remember Earlier Turns</option>
+        </select>
+        <p id="modeDescription" class="mode-description">
+          Every message receives a response.
+        </p>
+      </div>
+
+      <div class="conversation-heading">
+        <span class="online-dot"></span>
+        <span>THE OTHER SIDE</span>
+        <span class="conversation-caption">a quiet conversation</span>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="message bot">
+          I'm here. What's on your mind?
+        </div>
+      </div>
+
+      <form id="messageForm" class="message-form">
+        <input
+          id="messageInput"
+          type="text"
+          placeholder="Write a message..."
+          aria-label="Write a message"
+          autocomplete="off"
+          maxlength="500"
+          required
+        >
+        <button id="sendButton" type="submit">Send ↗</button>
+      </form>
+
+      <div class="card-footer">
+        <p id="status" role="status">The conversation is open.</p>
+        <button id="resetButton" class="reset-button" type="button">
+          Reset conversation
+        </button>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p>
+        There is no score and no correct way to respond.
+        Notice how the other side's response affects your next move.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
